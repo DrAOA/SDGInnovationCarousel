@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The SDG Innovation Carousel by Dr AOA</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@900&family=Bangers&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --circus-red: #be1e2d;
+            --circus-gold: #fbb03b;
+            --circus-blue: #29abe2;
+            --cream: #fff5e1;
+        }
+
+        body { 
+            margin: 0; 
+            font-family: 'Playfair Display', serif; 
+            background: #1a1a1a; 
+            color: white; 
+            overflow-x: hidden;
+        }
+
+        /* VIEW 1: CARNIVAL ENTRANCE */
+        #setup-view {
+            background: radial-gradient(circle, #8b0000, #2b0000);
+            height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            border: 15px double var(--circus-gold); box-sizing: border-box;
+            text-align: center;
+        }
+
+        .logo-container {
+            margin-bottom: 30px;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px var(--circus-gold); }
+            to { text-shadow: 0 0 30px #fff, 0 0 40px var(--circus-gold); }
+        }
+
+        h1.main-title { 
+            font-family: 'Bangers', cursive; 
+            font-size: 4rem; 
+            color: var(--cream); 
+            margin: 0; 
+            letter-spacing: 3px;
+        }
+
+        .by-line { font-size: 1.5rem; color: var(--circus-gold); font-style: italic; }
+
+        .input-group { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 15px; 
+            background: rgba(0,0,0,0.4); 
+            padding: 25px; 
+            border-radius: 20px;
+            border: 2px solid var(--circus-gold);
+        }
+
+        input { 
+            padding: 12px; 
+            border-radius: 5px; 
+            border: 2px solid var(--circus-red); 
+            font-size: 1rem; 
+            background: var(--cream);
+        }
+
+        .start-btn { 
+            margin-top: 30px; 
+            padding: 15px 60px; 
+            background: var(--circus-red); 
+            color: var(--circus-gold);
+            border: 4px solid var(--circus-gold); 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-size: 1.8rem; 
+            font-family: 'Bangers', cursive;
+            transition: 0.3s;
+        }
+
+        .start-btn:hover { transform: scale(1.1); background: #96121f; }
+
+        /* VIEW 2: SLOT MACHINE */
+        #game-view { display: none; height: 100vh; background: #222; position: relative; padding-top: 20px; }
+
+        .machine-frame {
+            width: 900px; height: 550px; background: var(--circus-red); 
+            margin: 20px auto; border: 12px solid var(--circus-gold);
+            border-radius: 50px; position: relative; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            display: flex; align-items: center; justify-content: center; gap: 15px;
+        }
+
+        .slot { 
+            width: 260px; height: 400px; background: var(--cream); 
+            border-radius: 10px; overflow: hidden; position: relative; 
+            border: 8px solid #333; 
+        }
+
+        .strip { position: absolute; width: 100%; transition: transform 7s cubic-bezier(0.1, 0, 0.1, 1); }
+
+        .item { 
+            height: 400px; display: flex; align-items: center; justify-content: center; 
+            color: #1a1a1a; padding: 25px; text-align: center; font-size: 1.4rem; 
+            font-weight: bold; border-bottom: 2px solid #ddd; box-sizing: border-box;
+        }
+
+        /* LEVER */
+        .lever-box {
+            position: absolute; right: -110px; top: 100px; height: 350px; width: 80px;
+        }
+        
+        .lever-track {
+            width: 15px; height: 250px; background: #444; margin: 0 auto; border-radius: 10px; position: relative;
+        }
+
+        .lever-handle {
+            width: 70px; height: 70px; background: radial-gradient(circle, #ff0000, #8b0000);
+            border: 4px solid var(--circus-gold); border-radius: 50%;
+            position: absolute; top: -35px; left: -28px; cursor: grab;
+            transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .lever-handle:active { cursor: grabbing; }
+
+        .team-banner { 
+            background: var(--circus-gold); color: #000; padding: 10px 30px;
+            font-weight: bold; border-radius: 0 0 20px 20px; display: inline-block;
+        }
+
+        .status-footer { position: absolute; bottom: 30px; width: 100%; text-align: center; }
+        .attempts-pill { background: var(--circus-blue); padding: 10px 30px; border-radius: 30px; font-size: 1.5rem; }
+    </style>
+</head>
+<body>
+
+    <div id="setup-view">
+        <div class="logo-container">
+            <h1 class="main-title">THE SDG INNOVATION CAROUSEL</h1>
+            <div class="by-line">by Dr AOA</div>
+        </div>
+        <div class="input-group">
+            <input type="text" class="name-input" placeholder="Name 1">
+            <input type="text" class="name-input" placeholder="Name 2">
+            <input type="text" class="name-input" placeholder="Name 3">
+            <input type="text" class="name-input" placeholder="Name 4">
+            <input type="text" class="name-input" placeholder="Name 5">
+            <input type="text" class="name-input" placeholder="Name 6">
+        </div>
+        <button class="start-btn" onclick="startGame()">STEP INSIDE</button>
+    </div>
+
+    <div id="game-view">
+        <center><div class="team-banner" id="display-names">Loading...</div></center>
+        
+        <div class="machine-frame">
+            <div class="slot"><div id="strip1" class="strip"></div></div>
+            <div class="slot"><div id="strip2" class="strip"></div></div>
+            <div class="slot"><div id="strip3" class="strip"></div></div>
+            
+            <div class="lever-box">
+                <div class="lever-track">
+                    <div id="lever-handle" class="lever-handle" onmousedown="startPull(event)" ontouchstart="startPull(event)"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-footer">
+            <span class="attempts-pill" id="attempts-text">Attempts Left: 2</span>
+        </div>
+    </div>
+
+    <audio id="audio-bgm" loop src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    <audio id="audio-spin" src="https://assets.mixkit.co/active_storage/sfx/2016/2016-preview.mp3"></audio>
+    <audio id="audio-win" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.mp3"></audio>
+
+    <script>
+        const slotData = [
+            ["SDG 2: Food Waste", "SDG 3: Wellbeing", "SDG 4: Learning Access", "SDG 6: Water Efficiency", "SDG 7: Energy Audit", "SDG 8: Gig Economy", "SDG 11: Last-Mile Travel", "SDG 12: E-Waste Systems", "SDG 12: Plastic Reduction", "SDG 13: Carbon Footprint"],
+            ["B40 Students", "Canteen Operators", "Elderly Residents", "Primary Pupils", "Cleaning Staff", "Delivery Riders", "PPR Residents", "Small Vendors", "Disabled Community", "Working Parents"],
+            ["Mobile App", "Reward System", "Gamification", "Smart Sensors", "Upcycling", "Community Hub", "Digital Learning", "Subscription", "Smart Kiosk", "QR Access"]
+        ];
+
+        let attempts = 2;
+        let spinning = false;
+
+        function startGame() {
+            const names = Array.from(document.querySelectorAll('.name-input')).map(i => i.value).filter(v => v !== "");
+            if(names.length === 0) { alert("Roll up! Enter your names first!"); return; }
+            document.getElementById('display-names').innerText = "TEAM: " + names.join(" | ");
+            document.getElementById('setup-view').style.display = 'none';
+            document.getElementById('game-view').style.display = 'block';
+            document.getElementById('audio-bgm').play();
+            initSlots();
+        }
+
+        function initSlots() {
+            for(let i=1; i<=3; i++) {
+                const strip = document.getElementById('strip' + i);
+                let content = "";
+                for(let j=0; j<15; j++) {
+                    slotData[i-1].forEach(text => content += `<div class="item">${text}</div>`);
+                }
+                strip.innerHTML = content;
+            }
+        }
+
+        // LEVER LOGIC
+        function startPull(e) {
+            if(attempts <= 0 || spinning) return;
+            const handle = document.getElementById('lever-handle');
+            handle.style.top = "200px";
+            setTimeout(executeSpin, 200);
+        }
+
+        function executeSpin() {
+            spinning = true;
+            attempts--;
+            document.getElementById('attempts-text').innerText = `Attempts Left: ${attempts}`;
+            document.getElementById('audio-spin').play();
+
+            for(let i=1; i<=3; i++) {
+                const strip = document.getElementById('strip' + i);
+                const stopPos = Math.floor(Math.random() * 50) + 10;
+                strip.style.transform = `translateY(-${stopPos * 400}px)`;
+            }
+
+            setTimeout(() => {
+                document.getElementById('lever-handle').style.top = "-35px";
+                document.getElementById('audio-win').play();
+                spinning = false;
+                confetti({ particleCount: 200, spread: 80, origin: { y: 0.7 } });
+            }, 7000);
+        }
+    </script>
+</body>
+</html>
